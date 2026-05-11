@@ -1,0 +1,27 @@
+
+{
+  "name": "RESGUARDO INDÍGENA ZENÚ DEL ALTO SAN JORGE",
+  "short_name": "Censo Zenú ASJ",
+  "description": "Sistema Oficial de Listado Censal - Acuerdo N°336 de 2014 - NIT: 900876151-8",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5DC",
+  "theme_color": "#228B22",
+  "orientation": "portrait",
+  "scope": "/",
+  "id": "com.zenu.censo2026",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1756202637046-a237de29d2c7?w=192&h=192&fit=crop",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1756202637046-a237de29d2c7?w=512&h=512&fit=crop",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

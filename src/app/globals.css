@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 40% 98%;
+    --foreground: 120 15% 10%;
+    --card: 60 40% 100%;
+    --card-foreground: 120 15% 10%;
+    --popover: 60 40% 100%;
+    --popover-foreground: 120 15% 10%;
+    --primary: 120 61% 34%;
+    --primary-foreground: 60 40% 98%;
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 120 15% 10%;
+    --muted: 60 20% 90%;
+    --muted-foreground: 120 5% 40%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 120 15% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 40% 98%;
+    --border: 120 10% 85%;
+    --input: 120 10% 85%;
+    --ring: 120 61% 34%;
+    --radius: 0.75rem;
+    --chart-1: 120 61% 34%;
+    --chart-2: 45 100% 50%;
+    --chart-3: 120 30% 20%;
+    --chart-4: 60 40% 70%;
+    --chart-5: 45 100% 70%;
+    
+    --sidebar-background: 60 30% 96%;
+    --sidebar-foreground: 120 15% 20%;
+    --sidebar-primary: 120 61% 34%;
+    --sidebar-primary-foreground: 60 40% 98%;
+    --sidebar-accent: 45 100% 50%;
+    --sidebar-accent-foreground: 120 15% 10%;
+    --sidebar-border: 120 10% 88%;
+    --sidebar-ring: 120 61% 34%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at 10% 20%, rgba(34, 139, 34, 0.05) 0%, transparent 20%),
+                      radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 20%);
+    background-attachment: fixed;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

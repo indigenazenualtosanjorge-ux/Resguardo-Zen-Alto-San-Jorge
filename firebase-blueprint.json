@@ -1,0 +1,109 @@
+
+{
+  "entities": {
+    "CensusRecord": {
+      "title": "CensusRecord",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "VIGENCIA": { "type": "string" },
+        "COMUNIDAD INDIGENA": { "type": "string" },
+        "FAMILIA": { "type": "string" },
+        "NUMERO DOCUMENTO": { "type": "string" },
+        "NOMBRES": { "type": "string" },
+        "APELLIDOS": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      }
+    },
+    "GovernorAccess": {
+      "title": "GovernorAccess",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "community": { "type": "string" },
+        "governorName": { "type": "string" },
+        "documento": { "type": "string" },
+        "password": { "type": "string" },
+        "departamento": { "type": "string" },
+        "municipio": { "type": "string" }
+      }
+    },
+    "AlcaldiaAccess": {
+      "title": "AlcaldiaAccess",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "municipio": { "type": "string" },
+        "departamento": { "type": "string" },
+        "nit": { "type": "string" },
+        "ethnicLiaison": { "type": "string" },
+        "password": { "type": "string" }
+      }
+    },
+    "DepartmentalOversight": {
+      "title": "DepartmentalOversight",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "departamento": { "type": "string" },
+        "nit": { "type": "string" },
+        "ethnicLiaison": { "type": "string" },
+        "password": { "type": "string" }
+      }
+    },
+    "MeetingActa": {
+      "title": "MeetingActa",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "subject": { "type": "string" },
+        "comunidad": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "community": { "type": "string" },
+        "subject": { "type": "string" },
+        "date": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "presentIds": { "type": "array", "items": { "type": "string" } },
+        "totalJefesAtTime": { "type": "number" }
+      }
+    },
+    "ArchiveRecord": {
+      "title": "ArchiveRecord",
+      "description": "Stores soft-deleted entities for restoration.",
+      "properties": {
+        "id": { "type": "string" },
+        "entityType": { "type": "string", "enum": ["comunero", "governor", "secretario", "alcaldia", "veeduria_dept", "acta"] },
+        "originalData": { "type": "object" },
+        "archivedAt": { "type": "number" },
+        "label": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["anonymous"]
+  },
+  "firestore": {
+    "structure": [
+      { "path": "/censusRecords/{id}", "definition": { "entityName": "CensusRecord", "description": "Active community members." } },
+      { "path": "/communityAccess/{id}", "definition": { "entityName": "GovernorAccess", "description": "Governor credentials." } },
+      { "path": "/alcaldias/{id}", "definition": { "entityName": "AlcaldiaAccess", "description": "Municipal oversight access." } },
+      { "path": "/veeduriasDept/{id}", "definition": { "entityName": "DepartmentalOversight", "description": "Departmental oversight access." } },
+      { "path": "/archivedRecords/{id}", "definition": { "entityName": "ArchiveRecord", "description": "The Zenú Historical Archive." } },
+      { "path": "/meetings/{id}", "definition": { "entityName": "MeetingActa", "description": "Official assembly records." } },
+      { "path": "/attendanceRecords/{id}", "definition": { "entityName": "AttendanceRecord", "description": "Participation logs." } },
+      { "path": "/secretarios/{id}", "definition": { "entityName": "ArchiveRecord", "description": "Secretary credentials." } },
+      { "path": "/jacCrossoverReports/{id}", "definition": { "entityName": "ArchiveRecord", "description": "Audit reports." } }
+    ]
+  }
+}
